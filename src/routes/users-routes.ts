@@ -6,6 +6,6 @@ const usersController = new UsersController
 
 usersRoutes.get("/", usersController.index)
 usersRoutes.post("/", usersController.create)
-usersRoutes.get("/", usersController.show)
+usersRoutes.get("/:id", usersController.show)
 
 export {usersRoutes}
