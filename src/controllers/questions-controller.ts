@@ -36,8 +36,12 @@ class QuestionsController {
     await prisma.question.update({ data: { title, content }, where: { id } });
     return response.json();
   }
-  async show(request: Request, response: Response) {
-    return response.json;
+  async remove(request: Request, response: Response) {
+    const { id } = request.params;
+
+    await prisma.question.delete({ where: { id } });
+    
+    return response.json();
   }
 }
 
